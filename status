@@ -1,0 +1,4 @@
+#!/bin/sh
+
+todos=$(awk '!/^-/ { exit } { print }' ~/keep/notes/todo.txt)
+notify-send --expire-time 5000 "status" "$(cat /sys/class/power_supply/BAT0/capacity) pow\n$(date +%R)\n===todo===\n$todos"
